@@ -7,6 +7,19 @@ const __dirname = path.dirname(__filename);
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false, // Disable React Strict Mode
+  // One permanent download address for the Android app; only the destination changes per release.
+  // The newest APK is the "SempaiHQ.apk" asset of the latest GitHub Release on paulphysio/SempaiHQ_app
+  // (never expires, downloads straight away). A new version = a new release; this link follows it.
+  async redirects() {
+    const LATEST_APK = process.env.LATEST_APK_URL
+      || 'https://github.com/paulphysio/SempaiHQ_app/releases/latest/download/SempaiHQ.apk';
+    return [
+      { source: '/apk/latest', destination: LATEST_APK, permanent: false },
+      { source: '/download/android', destination: LATEST_APK, permanent: false },
+      // old links in older apps and posts (those files were never deployed)
+      { source: '/apk/sempaihq-v1.1.apk', destination: LATEST_APK, permanent: false },
+    ];
+  },
   turbopack: {
     root: __dirname,
     resolveAlias: {
