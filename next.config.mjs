@@ -8,11 +8,12 @@ const __dirname = path.dirname(__filename);
 const nextConfig = {
   reactStrictMode: false, // Disable React Strict Mode
   // One permanent download address for the Android app; only the destination changes per release.
-  // The newest APK is the "SempaiHQ.apk" asset of the latest GitHub Release on paulphysio/SempaiHQ_app
-  // (never expires, downloads straight away). A new version = a new release; this link follows it.
+  // The newest APK is the "SempaiHQ.apk" asset of the latest GitHub Release on paulphysio/SempaiHQ-releases,
+  // a public repo that holds only APKs (the app's code repo is private). Never expires, downloads straight
+  // away. A new version = a new release there; this link follows it.
   async redirects() {
     const LATEST_APK = process.env.LATEST_APK_URL
-      || 'https://github.com/paulphysio/SempaiHQ_app/releases/latest/download/SempaiHQ.apk';
+      || 'https://github.com/paulphysio/SempaiHQ-releases/releases/latest/download/SempaiHQ.apk';
     return [
       { source: '/apk/latest', destination: LATEST_APK, permanent: false },
       { source: '/download/android', destination: LATEST_APK, permanent: false },
