@@ -8,11 +8,11 @@ const __dirname = path.dirname(__filename);
 const nextConfig = {
   reactStrictMode: false, // Disable React Strict Mode
   // One permanent download address for the Android app; only the destination changes per release.
-  // The newest APK is a GitHub Release asset (never expires, downloads straight away). Until the
-  // first GitHub release exists it points at the current EAS build (v1.2, build 46).
+  // The newest APK is the "SempaiHQ.apk" asset of the latest GitHub Release on paulphysio/SempaiHQ_app
+  // (never expires, downloads straight away). A new version = a new release; this link follows it.
   async redirects() {
     const LATEST_APK = process.env.LATEST_APK_URL
-      || 'https://expo.dev/artifacts/eas/Q2385iBn-h5Wle32oDRBkC_FrvANXme-O-Rz0lErlFQ.apk';
+      || 'https://github.com/paulphysio/SempaiHQ_app/releases/latest/download/SempaiHQ.apk';
     return [
       { source: '/apk/latest', destination: LATEST_APK, permanent: false },
       { source: '/download/android', destination: LATEST_APK, permanent: false },
