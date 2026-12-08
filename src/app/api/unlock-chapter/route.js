@@ -153,7 +153,7 @@ export async function POST(req) {
 
     const { data: novel, error: novelError } = await supabaseAdmin
       .from("novels")
-      .select("chaptercontents, advance_chapters")
+      .select("advance_chapters") // never the chapter text
       .eq("id", story_id)
       .single();
     if (novelError || !novel) {
@@ -161,7 +161,6 @@ export async function POST(req) {
       return new Response(JSON.stringify({ error: "Novel not found" }), { status: 404 });
     }
 
-    const totalChapters = Object.keys(novel.chaptercontents || {}).length;
     const currentChapterNum = parseInt(current_chapter, 10);
 
     const advanceChapters = novel.advance_chapters || [];

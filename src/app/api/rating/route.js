@@ -31,31 +31,9 @@ export async function POST(request) {
       .eq('manga_id', content_id)
       .eq('chapter_number', chapter_number);
     if (updateError) return new Response(JSON.stringify({ error: updateError }), { status: 500 });
-  } else if (content_type === 'novel') {
-    const { data: novel, error: fetchError } = await supabase
-      .from('novels')
-      .select('chaptercontents')
-      .eq('id', content_id)
-      .single();
-
-    if (fetchError) return new Response(JSON.stringify({ error: fetchError }), { status: 500 });
-
-    const updatedChapterContents = {
-      ...novel.chaptercontents,
-      [chapter_number]: {
-        ...novel.chaptercontents[chapter_number],
-        ratings_count: ratingsCount,
-        average_rating: avgRating,
-      },
-    };
-
-    const { error: updateError } = await supabase
-      .from('novels')
-      .update({ chaptercontents: updatedChapterContents })
-      .eq('id', content_id);
-
-    if (updateError) return new Response(JSON.stringify({ error: updateError }), { status: 500 });
   }
+  // Novels: the rating lives in chapter_ratings only. (This used to copy it INTO the chapter's text
+  // column — turning the text into an object and breaking the chapter — and read every chapter's text.)
 
   return new Response(JSON.stringify({ average_rating: avgRating, ratings_count: ratingsCount }), { status: 200 });
 }
