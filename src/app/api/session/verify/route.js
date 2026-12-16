@@ -1,9 +1,6 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 
-// Server Ed25519 private key for signing receipts (in production, store securely)
-const SERVER_PRIVATE_KEY = process.env.PORP_SIGNING_PRIVATE_KEY || 'fallback_dev_key';
-const SERVER_PUBLIC_KEY = process.env.PORP_SIGNING_PUBLIC_KEY || 'fallback_dev_pub_key';
 
 export async function POST(request) {
   try {
@@ -215,7 +212,6 @@ function signReceipt(data) {
   const hash = crypto.createHash('sha256').update(message).digest('hex');
   
   // In production with Ed25519:
-  // const signature = ed25519.sign(message, SERVER_PRIVATE_KEY);
   
   return hash;
 }
