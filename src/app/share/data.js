@@ -26,7 +26,7 @@ async function rest(path) {
 }
 
 /**
- * kind: 'novel' | 'manga'; id: title id; chapter: novel chapter index or manga chapter id (optional).
+ * kind: 'novel' | 'manga' | 'book' (Bazaar); id: title id; chapter: novel chapter index or manga chapter id (optional).
  * Returns { kind, title, cover, author, chapterLabel, chapterTitle, path } or null.
  */
 export async function shareInfo(kind, id, chapter) {
@@ -44,6 +44,30 @@ export async function shareInfo(kind, id, chapter) {
       chapterLabel: idx != null ? `Chapter ${idx + 1}` : null,
       chapterTitle: idx != null ? clean(n.chaptertitles?.[idx], 90) || null : null,
       path: idx != null ? `/novel/${id}/chapter/${idx}` : `/novel/${id}`,
+    };
+  }
+  if (kind === 'book') {
+    const b = await rest(`bazaar_books?select=id,title,author_name,description,cover_url,price_usd,file_type,collection,status,sale_enabled,lending_enabled&id=eq.${id}`);
+    if (!b || b.status === 'removed') return null;
+    const price = Number(b.price_usd) || 0;
+    const priceLine = b.collection
+      ? `${clean(b.collection, 30)} · borrow it with the HQ Access Card`
+      : b.sale_enabled !== false && price > 0
+      ? `$${price.toFixed(2)} · yours to keep${b.lending_enabled ? ' · or borrow it' : ''}`
+      : b.lending_enabled
+      ? 'Borrow it with the HQ Access Card'
+      : null;
+    return {
+      kind,
+      title: clean(b.title, 90),
+      cover: b.cover_url || null,
+      author: b.author_name && !BASE58.test(b.author_name) ? clean(b.author_name, 40) : null,
+      format: b.file_type ? String(b.file_type).toUpperCase() : null,
+      description: clean(b.description, 180) || null,
+      priceLine,
+      chapterLabel: null,
+      chapterTitle: null,
+      path: `/bazaar/${id}`,
     };
   }
   if (kind === 'manga') {
