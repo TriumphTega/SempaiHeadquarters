@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
  *  · app.sempaihq.com — the SempaiHQ app itself (the Android app built for the web; files in
  *    public/web-app, built by the app repo's scripts/build-web.sh). Every page address gets the
  *    app, which opens the right screen from the address (/novel/123, /manga/…, /leaderboard …).
- *    Link-preview bots (X, WhatsApp, Telegram, Discord…) asking for a novel / manga / chapter get
+ *    Link-preview bots (X, WhatsApp, Telegram, Discord…) asking for a novel / manga / chapter / profile get
  *    /share/… instead, which carries the title and the share card image.
  *
  *  · sempaihq.com / www — the public website (landing page, creators, download, install, legal,
@@ -27,7 +27,7 @@ const isAppHost = (host) =>
 const SITE_PAGES = /^\/(?:$|creators\/?$|download\/?$|install\/?$|privacy-policy\/?$|terms\/?$|support\/?$|share\/)/;
 
 const BOTS = /twitterbot|facebookexternalhit|facebot|whatsapp|telegrambot|discordbot|slackbot|linkedinbot|embedly|pinterest|redditbot|skypeuripreview|applebot|googlebot|bingbot|iframely|vkshare|quora link preview|mastodon/i;
-const SHAREABLE = /^\/(novel|manga)\/[0-9a-f-]{36}(?:\/chapter\/[^/]+)?\/?$/i;
+const SHAREABLE = /^\/(?:(?:novel|manga)\/[0-9a-f-]{36}(?:\/chapter\/[^/]+)?|(?:profile|creator)\/[0-9a-f-]{36})\/?$/i;
 
 export function proxy(request) {
   const host = (request.headers.get("host") || "").toLowerCase();
