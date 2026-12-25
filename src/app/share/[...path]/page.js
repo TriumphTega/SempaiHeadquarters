@@ -45,7 +45,7 @@ export async function generateMetadata({ params }) {
     : info.title;
   const description = info.kind === 'book'
     ? `${info.format || 'Book'}${info.author ? ` by ${info.author}` : ''} in the Sempai HQ Bazaar${info.priceLine ? ` — ${info.priceLine}` : ''}.${info.description ? ` ${info.description}` : ''}`
-    : `${info.kind === 'manga' ? 'Manga' : 'Novel'}${info.author ? ` by ${info.author}` : ''} on Sempai HQ — first 10 chapters free, earn as you read.`;
+    : `${info.kind === 'manga' ? 'Manga' : 'Novel'}${info.author ? ` by ${info.author}` : ''} on Sempai HQ — first ${info.kind === 'manga' ? 3 : 10} chapters free, earn as you read.`;
   const url = `${APP_ORIGIN}${info.path}`;
   const image = `https://www.sempaihq.com/api/og?kind=${info.kind}&id=${p.id}${p.ch != null ? `&ch=${encodeURIComponent(p.ch)}` : ''}`;
   return {
